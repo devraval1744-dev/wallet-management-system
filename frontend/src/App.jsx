@@ -23,7 +23,7 @@ function App() {
       const fetchWallet = async () => {
         try {
           const response = await fetch(
-            `http://localhost:5001/wallet/${walletId}`
+            `https://wallet-management-system-mla8.vercel.app/wallet/${walletId}`
           );
 
           const data = await response.json();
@@ -50,7 +50,7 @@ function App() {
       const fetchTransactions = async () => {
         try {
           const response = await fetch(
-            `http://localhost:5001/transactions?walletId=${walletId}&skip=${skip}&limit=${limit}&sortBy=${sortBy}&sortOrder=${sortOrder}`
+            `https://wallet-management-system-mla8.vercel.app/transactions?walletId=${walletId}&skip=${skip}&limit=${limit}&sortBy=${sortBy}&sortOrder=${sortOrder}`
           );
 
           const data = await response.json();
@@ -78,7 +78,7 @@ function App() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:5001/setup", {
+      const response = await fetch("https://wallet-management-system-mla8.vercel.app/setup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -115,7 +115,7 @@ function App() {
         type === "CREDIT" ? Number(amount) : -Number(amount);
 
       const response = await fetch(
-        `http://localhost:5001/transact/${walletId}`,
+        `https://wallet-management-system-mla8.vercel.app/transact/${walletId}`,
         {
           method: "POST",
           headers: {
@@ -160,7 +160,7 @@ function App() {
 
       while (true) {
         const response = await fetch(
-          `http://localhost:5001/transactions?walletId=${walletId}&skip=${currentSkip}&limit=${exportLimit}&sortBy=${sortBy}&sortOrder=${sortOrder}`
+          `https://wallet-management-system-mla8.vercel.app/transactions?walletId=${walletId}&skip=${currentSkip}&limit=${exportLimit}&sortBy=${sortBy}&sortOrder=${sortOrder}`
         );
 
         const data = await response.json();
@@ -318,7 +318,7 @@ function App() {
       )}
 
 
-      
+
       {/* Page 2 - Wallet Transactions */}
       {wallet && currentPage === 2 && (
         <div className="transactions-page">
@@ -482,53 +482,53 @@ function App() {
       )}
 
 
-      
-{/* Create Wallet Form */}
-{!wallet && (
-  <div className="create-wallet-card">
-    <div className="wallet-icon">₹</div>
 
-    <h2>Create Your Wallet</h2>
+      {/* Create Wallet Form */}
+      {!wallet && (
+        <div className="create-wallet-card">
+          <div className="wallet-icon">₹</div>
 
-    <p className="wallet-subtitle">
-      Get started by creating your personal wallet.
-    </p>
+          <h2>Create Your Wallet</h2>
 
-    <form onSubmit={handleSubmit}>
-      <div className="form-group">
-        <label>User Name</label>
+          <p className="wallet-subtitle">
+            Get started by creating your personal wallet.
+          </p>
 
-        <input
-          className="form-input"
-          type="text"
-          placeholder="Enter your name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-      </div>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>User Name</label>
 
-      <div className="form-group">
-        <label>Initial Balance (Optional)</label>
+              <input
+                className="form-input"
+                type="text"
+                placeholder="Enter your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
 
-        <input
-          className="form-input"
-          type="number"
-          min="0"
-          step="0.0001"
-          placeholder="Enter initial balance"
-          value={balance}
-          onChange={(e) => setBalance(e.target.value)}
-        />
-      </div>
+            <div className="form-group">
+              <label>Initial Balance (Optional)</label>
 
-      <button type="submit" className="primary-btn">
-        Create Wallet
-      </button>
-    </form>
+              <input
+                className="form-input"
+                type="number"
+                min="0"
+                step="0.0001"
+                placeholder="Enter initial balance"
+                value={balance}
+                onChange={(e) => setBalance(e.target.value)}
+              />
+            </div>
+
+            <button type="submit" className="primary-btn">
+              Create Wallet
+            </button>
+          </form>
+        </div>
+      )}
     </div>
-  )}
-  </div>
   );
-  }
-  export default App;
+}
+export default App;
